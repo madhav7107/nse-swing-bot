@@ -118,7 +118,7 @@ def place_order(symbol: str, qty: int, order_type: str, price: float, current_lt
     payload = {
         "type": order_type.upper(),
         "duration": "CNC",
-        "orderType": "LMT",
+        "orderType": "MKT",
         "qty": int(qty),
         "price": float(limit_price),
         "instrumentToken": str(token)
