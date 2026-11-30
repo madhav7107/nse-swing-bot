@@ -107,6 +107,8 @@ def monitor_and_manage_positions():
         except Exception as sync_err:
             print(f"[MegaBull Pre-Monitor Sync Error] {sync_err}")
 
+    open_trades = get_open_trades()
+
     # Daily Profit Target Stop & Trailing Lock & Max Daily Loss Cap
     try:
         from daily_profit_locker import check_daily_profit_locking_status
@@ -131,7 +133,6 @@ def monitor_and_manage_positions():
     except Exception as lock_err:
         print(f"[Daily Profit Locker Check Warning] {lock_err}")
             
-    open_trades = get_open_trades()
     if not open_trades:
         print("No open swing positions currently to monitor.")
         return
